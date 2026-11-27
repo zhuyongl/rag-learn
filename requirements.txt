@@ -1,0 +1,28 @@
+# Core LangChain & LangGraph stack
+langchain>=1.0.0
+langchain-core>=1.0.0
+langchain-openai>=1.0.0
+langchain-milvus>=0.3.0
+langchain-text-splitters>=1.0.0
+langgraph>=1.0.0
+
+# Milvus / Zilliz Cloud SDK
+pymilvus>=2.5.0
+
+# Config, HTTP & Data utilities
+python-dotenv>=1.0.1
+pydantic>=2.9.0
+httpx>=0.27.0
+numpy>=1.26.0
+pandas>=2.2.0
+matplotlib>=3.9.0
+tiktoken>=0.8.0
+
+# Chinese tokenization & local sparse baseline helpers
+jieba>=0.42.1
+rank-bm25>=0.2.2
+
+# Jupyter environment
+jupyter>=1.1.0
+ipykernel>=6.29.0
+ipywidgets>=8.1.0

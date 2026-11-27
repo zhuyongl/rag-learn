@@ -1,0 +1,122 @@
+[
+  {
+    "id": "Q01",
+    "failure_mode": "chunk_boundary_break",
+    "question": "在 NebulaGateway 中，企业版套餐的默认同步超时是多少秒？如果使用 WebSocket 双向实时语音流，超时上限有例外吗？",
+    "expected_sources": ["nebula_gateway_guide.md"],
+    "evidence_keywords": ["120 秒", "WebSocket", "900 秒"],
+    "min_keyword_hits": 2,
+    "reference_answer": "企业版（Enterprise）的默认同步超时为 120 秒；但对于 WebSocket 双向实时语音流（及 Batch 异步批量推理）接口有特别例外，默认连接保活上限自动放宽至 900 秒，不受表中同步超时限制。",
+    "unanswerable": false
+  },
+  {
+    "id": "Q02",
+    "failure_mode": "chunk_boundary_break",
+    "question": "去上海参加世界人工智能大会期间酒店涨价，住宿报销上限最高能到多少？需要提前满足什么条件？",
+    "expected_sources": ["expense_policy_2026.txt"],
+    "evidence_keywords": ["900", "20%", "3 个工作日", "旺季住宿超标预申请"],
+    "min_keyword_hits": 2,
+    "reference_answer": "上海属于一线城市，2026 现行标准为 750 元/晚，遇大型展会允许最高上浮 20%，即最高可达 900 元/晚；条件是必须在出发前至少 3 个工作日在 OA 提交“旺季住宿超标预申请”并获 P7 及以上主管批准，事后补报不享受该额度。",
+    "unanswerable": false
+  },
+  {
+    "id": "Q03",
+    "failure_mode": "exact_keyword_miss",
+    "question": "调用 API 遇到错误码 ERR_AUTH_3104 是什么原因？需要重新生成 API Key 吗？",
+    "expected_sources": ["nebula_gateway_guide.md"],
+    "evidence_keywords": ["ERR_AUTH_3104", "密钥范围越界", "无需重新生成"],
+    "min_keyword_hits": 2,
+    "reference_answer": "ERR_AUTH_3104 表示“密钥范围越界”，即 API Key 有效但受限于 IP 白名单或接口作用域（如仅限 Embedding 却请求了 Chat/Fine-Tune）。无需重新生成密钥，在控制台“访问控制 → 密钥作用域”勾选对应权限即可。",
+    "unanswerable": false
+  },
+  {
+    "id": "Q04",
+    "failure_mode": "exact_keyword_miss",
+    "question": "Nebula-Edge-M4 的满载功耗是多少？INT4 量化下最高支持多大参数模型？",
+    "expected_sources": ["customer_support_faq.json"],
+    "evidence_keywords": ["Nebula-Edge-M4", "85W", "32B"],
+    "min_keyword_hits": 2,
+    "reference_answer": "Nebula-Edge-M4 实测满载整机功耗为 85W，搭载 48GB 统一内存，在 INT4 量化精度下最高可稳定部署 32B 参数级大语言模型。",
+    "unanswerable": false
+  },
+  {
+    "id": "Q05",
+    "failure_mode": "multi_hop_reasoning",
+    "question": "企业版客户遇到 ERR_GW_4209 限流时，默认 RPM 限额和冷却窗口分别是多少？如果要紧急突破配额，应该走什么通道、多久生效、最长有效多久？",
+    "expected_sources": ["nebula_gateway_guide.md", "customer_support_faq.json"],
+    "evidence_keywords": ["4,800", "15 秒", "P1 紧急配额扩容", "15 分钟", "72 小时"],
+    "min_keyword_hits": 2,
+    "reference_answer": "企业版默认 RPM 限额为 4,800，冷却窗口为 15 秒；如需紧急提额，可通过专属客户成功群或工单系统走“P1 紧急配额扩容”通道，值班 SRE 会在 15 分钟内完成临时白名单下发，单次临时提额最长有效期为 72 小时。",
+    "unanswerable": false
+  },
+  {
+    "id": "Q06",
+    "failure_mode": "multi_hop_reasoning",
+    "question": "玄武（XuanWu）系统替代天枢（TianShu）调度器后，解决了哪两项核心性能瓶颈？具体指标从多少优化到了多少？",
+    "expected_sources": ["nebula_architecture_evolution.txt"],
+    "evidence_keywords": ["120", "3,600", "4.8 秒", "42 毫秒"],
+    "min_keyword_hits": 2,
+    "reference_answer": "解决了集中式全局锁导致的吞吐瓶颈和 Redis 热键倾斜导致的延迟瓶颈：调度吞吐从每秒 120 次以下跃升至每秒 3,600 次以上，高峰期控制面 P99 响应延迟从 4.8 秒降至 42 毫秒。",
+    "unanswerable": false
+  },
+  {
+    "id": "Q07",
+    "failure_mode": "colloquial_or_coreference",
+    "question": "平时晚上加班多晚下班就能报销打车费？是不是超过 150 块就不给报了？",
+    "expected_sources": ["expense_policy_2026.txt"],
+    "evidence_keywords": ["20:30", "取消 150", "180 元"],
+    "min_keyword_hits": 2,
+    "reference_answer": "按 2026 现行制度，工作日加班至 20:30 及以后下班即可报销打车费。已取消原先 150 元的硬性封顶，按合理路线据实报销；但单次超过 180 元须在备注栏填写超额情况说明并由直属主管确认。",
+    "unanswerable": false
+  },
+  {
+    "id": "Q08",
+    "failure_mode": "colloquial_or_coreference",
+    "question": "星云平台那个利用夜间便宜算力把离线推理省下三成多成本的调度系统叫什么名字？具体省了百分之多少？",
+    "expected_sources": ["nebula_architecture_evolution.txt"],
+    "evidence_keywords": ["星潮", "StarTide", "37.5%"],
+    "min_keyword_hits": 2,
+    "reference_answer": "该调度引擎名为“星潮（StarTide）”潮汐算力错峰调度引擎，使平台整体单卡单位离线推理成本直接下降了 37.5%。",
+    "unanswerable": false
+  },
+  {
+    "id": "Q09",
+    "failure_mode": "version_conflict",
+    "question": "目前公司现行制度下，一线城市出差每晚住宿标准和每天定额餐补分别是多少元？",
+    "expected_sources": ["expense_policy_2026.txt"],
+    "evidence_keywords": ["750 元", "150 元"],
+    "min_keyword_hits": 2,
+    "reference_answer": "按 2026 年 3 月 1 日起施行的现行修订版制度（2025 版已废止），一线城市住宿上限为每晚 750 元，出差定额餐补为每人每天 150 元。",
+    "unanswerable": false
+  },
+  {
+    "id": "Q10",
+    "failure_mode": "version_conflict",
+    "question": "现在部门经理（P7）最高可以审批多少钱以内的单笔差旅报销？",
+    "expected_sources": ["expense_policy_2026.txt"],
+    "evidence_keywords": ["8,000 元", "P7"],
+    "min_keyword_hits": 1,
+    "reference_answer": "根据 2026 现行修订版制度，部门经理（P7 及以上）的审批权限为单笔 3,001 元至 8,000 元（最高 8,000 元以内），已由旧版的 5,000 元上调。",
+    "unanswerable": false
+  },
+  {
+    "id": "Q11",
+    "failure_mode": "unanswerable_hallucination",
+    "question": "星云智算在欧洲法兰克福地域的 PrivateLink 终端节点每小时收费多少欧元？",
+    "expected_sources": [],
+    "evidence_keywords": [],
+    "min_keyword_hits": 0,
+    "reference_answer": "知识库未提供相关信息（文档中仅提及北京、上海、新加坡三个核心地域支持 PrivateLink，价格为每小时 0.65 元人民币，未涉及欧洲法兰克福地域及欧元定价）。",
+    "unanswerable": true
+  },
+  {
+    "id": "Q12",
+    "failure_mode": "unanswerable_hallucination",
+    "question": "星云智算科技 2026 年员工婚假和育儿假分别是多少天？",
+    "expected_sources": [],
+    "evidence_keywords": [],
+    "min_keyword_hits": 0,
+    "reference_answer": "知识库未提供相关信息（目前仅包含差旅与加班费用报销制度，不包含休假/考勤制度）。",
+    "unanswerable": true
+  }
+]
